@@ -1,0 +1,66 @@
+.navbar {
+  background: #ffffff;
+  border-bottom: 1px solid var(--border-light);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 5%;
+  z-index: 1000;
+  transition: all 0.4s ease;
+}
+
+.brandContainer {
+  display: flex;
+  flex-direction: row; /* forces horizontal alignment */
+  align-items: center;
+  gap: 15px; 
+  flex-wrap: nowrap; /* prevents the text from dropping below the logo */
+}
+
+.logo {
+  object-fit: contain;
+  flex-shrink: 0; /* prevents the logo from squishing */
+}
+
+.brandName {
+  font-size: 1.3rem;
+  font-weight: 800;
+  color: var(--brand-navy);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  white-space: nowrap; /* keeps the company name on one line */
+}
+
+.ctaBtn {
+  background: var(--brand-navy);
+  border: 1px solid var(--brand-navy);
+  color: #ffffff;
+  padding: 12px 30px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  font-size: 0.8rem;
+  transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  white-space: nowrap;
+}
+
+.ctaBtn:hover {
+  background: var(--brand-gold);
+  border-color: var(--brand-gold);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(194, 155, 38, 0.3);
+}
+
+/* responsive adjustment for mobile screens */
+@media (max-width: 768px) {
+  .brandName {
+    display: none; /* hides the text on phones so the logo and button fit cleanly */
+  }
+}

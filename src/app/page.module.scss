@@ -1,0 +1,416 @@
+.main {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.sectionContainer {
+  width: 90%;
+  max-width: 1300px;
+  margin: 120px 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.sectionTitle {
+  font-size: 2.5rem;
+  color: var(--brand-navy);
+  margin-bottom: 80px;
+  font-weight: 800;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  text-align: center;
+}
+
+.sectionTitle::after {
+  content: '';
+  display: block;
+  width: 60px;
+  height: 3px;
+  background: var(--brand-gold);
+  margin: 20px auto 0;
+}
+
+.animateUp {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 1s cubic-bezier(0.22, 1, 0.36, 1), transform 1s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+.animateUp.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* --- Hero Section --- */
+.hero {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.videoBackground {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 1;
+  transform: scale(1.05);
+}
+
+.videoOverlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  /* Dark Navy Overlay to make white text pop */
+  background: linear-gradient(180deg, rgba(11, 33, 54, 0.8) 0%, rgba(11, 33, 54, 0.6) 100%);
+  z-index: 2;
+}
+
+.heroContent {
+  width: 90%;
+  max-width: 1300px;
+  text-align: center;
+  position: relative;
+  z-index: 3;
+}
+
+.heroEyebrow {
+  display: block;
+  font-size: 1rem;
+  color: var(--brand-gold);
+  letter-spacing: 6px;
+  text-transform: uppercase;
+  margin-bottom: 25px;
+  font-weight: 700;
+}
+
+.heroTitle {
+  font-size: clamp(3rem, 5vw, 5rem);
+  color: #ffffff;
+  font-weight: 900;
+  letter-spacing: 1px;
+  line-height: 1.15;
+  text-transform: uppercase;
+}
+
+/* --- Corporate Solid Cards --- */
+.glassCard {
+  background-color: var(--card-bg);
+  border: 1px solid var(--border-light);
+  border-radius: 8px;
+  padding: 50px;
+  box-shadow: var(--shadow-premium);
+  transition: all 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+  display: flex;
+  flex-direction: column;
+}
+
+.glassCard:hover {
+  transform: translateY(-8px);
+  border-color: var(--brand-gold);
+  box-shadow: var(--shadow-hover);
+}
+
+.cardTitle {
+  color: var(--brand-navy);
+  font-size: 1.3rem;
+  margin-bottom: 20px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  font-weight: 800;
+}
+
+.cardText {
+  color: var(--text-secondary);
+  line-height: 1.9;
+  font-size: 1.05rem;
+  font-weight: 400;
+}
+
+/* --- Specific Grids --- */
+.missionVisionGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(450px, 1fr));
+  gap: 40px;
+  width: 100%;
+}
+
+.valuesGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+  gap: 30px;
+  width: 100%;
+}
+
+/* --- Document-Accurate Services Section --- */
+.servicesGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+  gap: 40px;
+  width: 100%;
+}
+
+.serviceCard {
+  background: var(--brand-navy);
+  border-radius: 4px;
+  box-shadow: var(--shadow-premium);
+  transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.serviceCard:hover {
+  transform: translateY(-8px);
+  box-shadow: var(--shadow-hover);
+}
+
+.serviceImageContainer {
+  position: relative;
+  width: 100%;
+  height: 250px;
+  overflow: hidden;
+}
+
+.serviceImage {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.serviceCard:hover .serviceImage {
+  transform: scale(1.08);
+}
+
+.serviceContent {
+  padding: 30px 20px;
+  text-align: center;
+  background: var(--brand-navy);
+  border-top: 3px solid var(--brand-gold);
+}
+
+.serviceTitle {
+  color: #ffffff;
+  font-size: 1rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+/* --- Perfectly Trapped Director Image --- */
+.directorGrid {
+  display: grid;
+  grid-template-columns: 1fr 1.5fr;
+  gap: 60px;
+  width: 100%;
+  align-items: center;
+}
+
+.photoFrame {
+  position: relative;
+  border-radius: 8px;
+  padding: 15px;
+  width: 100%;
+}
+
+.photoFrame::before {
+  content: '';
+  position: absolute;
+  top: 0; 
+  left: 0; 
+  width: 100%; 
+  height: 100%;
+  border: 2px solid var(--brand-gold);
+  border-radius: 12px;
+  transform: translate(15px, 15px);
+  z-index: -1;
+}
+
+.directorPhoto {
+  position: relative; /* CRITICAL: Traps the Next.js Image */
+  width: 100%;
+  aspect-ratio: 3 / 4; /* CRITICAL: Maintains perfect shape on all screens */
+  border-radius: 8px;
+  overflow: hidden; /* CRITICAL: Clips the sharp corners of the absolute image */
+  box-shadow: var(--shadow-premium);
+  display: block;
+}
+
+.directorPhoto img {
+  object-fit: cover !important;
+  object-position: top center !important; 
+}
+
+/* --- Clients & Badges --- */
+.clientsIntro {
+  color: var(--text-secondary);
+  line-height: 2;
+  font-size: 1.1rem;
+  font-weight: 400;
+  max-width: 900px;
+  text-align: center;
+  margin: 0 auto 60px auto;
+}
+
+.badgesGrid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 20px;
+  width: 100%;
+}
+
+.badge {
+  background: var(--card-bg);
+  border: 1px solid var(--border-light);
+  border-radius: 4px;
+  padding: 20px 35px;
+  color: var(--brand-navy);
+  font-weight: 700;
+  font-size: 0.95rem;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+  box-shadow: var(--shadow-premium);
+}
+
+.badge:hover {
+  border-color: var(--brand-gold);
+  color: var(--brand-gold);
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-hover);
+}
+
+.clientLogoCard {
+  background: var(--card-bg);
+  border: 1px solid var(--border-light);
+  border-radius: 4px;
+  padding: 20px;
+  transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 220px;
+  height: 110px;
+  box-shadow: var(--shadow-premium);
+}
+
+.clientLogoCard:hover {
+  border-color: var(--brand-gold);
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-hover);
+}
+
+/* --- Footer --- */
+.footer {
+  width: 100%;
+  background: var(--brand-navy);
+  padding: 100px 5%;
+  margin-top: 50px;
+}
+
+.footerContent {
+  max-width: 1300px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+  gap: 80px;
+}
+
+.footerColumnTitle {
+  color: var(--brand-gold);
+  font-size: 1.2rem;
+  margin-bottom: 30px;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  font-weight: 700;
+}
+
+.footerText {
+  color: #cbd5e1;
+  line-height: 2.2;
+  font-size: 1.05rem;
+  margin-bottom: 10px;
+  font-weight: 300;
+}
+
+/* =========================================
+   RESPONSIVE DESIGN (TABLET & MOBILE)
+   ========================================= */
+
+@media (max-width: 1024px) {
+  .directorGrid, 
+  .missionVisionGrid {
+    grid-template-columns: 1fr;
+    gap: 50px;
+  }
+  
+  .photoFrame {
+    max-width: 500px;
+    margin: 0 auto;
+  }
+  
+  .heroTitle {
+    font-size: 4rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .sectionContainer {
+    margin: 80px 0;
+  }
+
+  .heroTitle {
+    font-size: 2.5rem;
+  }
+
+  .sectionTitle {
+    font-size: 1.8rem;
+    margin-bottom: 40px;
+  }
+
+  .glassCard {
+    padding: 30px 20px;
+  }
+  
+  .servicesGrid, 
+  .valuesGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .footerContent {
+    grid-template-columns: 1fr;
+    gap: 50px;
+    text-align: center;
+  }
+
+  .badgesGrid {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .badge, .clientLogoCard {
+    width: 100%;
+    max-width: 320px;
+  }
+
+  .photoFrame::before {
+    display: none;
+  }
+}
